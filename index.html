@@ -7,11 +7,12 @@
   <meta name="description" content="Latihan bahasa Arab sehari-hari dengan kartu, suara, dan kuis untuk penutur Indonesia.">
   <title>Ruang Arab · Bahasa Arab untuk pemula</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=mp3-1">
   <script src="lessons.js" defer></script>
   <script src="core.js" defer></script>
   <script src="voice.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="clip.js" defer></script>
+  <script src="app.js?v=mp3-1" defer></script>
 </head>
 <body>
   <header>
@@ -39,16 +40,33 @@
       <h2 id="pref-title">Pengaturan</h2>
       <button class="round close" aria-label="Tutup" data-action="close">×</button>
     </div>
-    <h3>Suara perangkat</h3>
-    <p id="help">Suara lokal diutamakan. Suara daring bisa mengirim teks kartu ke layanan perangkat. Tidak ada data progres yang dikirim oleh aplikasi.</p>
-    <div id="voices"></div>
+    <h3>Audio</h3>
+    <label for="audio-source">Sumber audio</label>
+    <select id="audio-source" aria-describedby="audio-help">
+      <option value="recorded" selected>Audio MP3 bawaan (disarankan)</option>
+      <option value="device">Suara perangkat (opsional)</option>
+    </select>
+    <p id="audio-help">MP3 diputar dari situs ini, tanpa layanan pembaca teks saat belajar.</p>
+    <div id="voices" hidden></div>
     <label for="rate">Kecepatan bicara</label>
     <select id="rate">
       <option value="0.65">Sangat pelan · 0,65×</option>
-      <option value="0.85" selected>Pelan · 0,85×</option>
-      <option value="1">Normal · 1×</option>
+      <option value="0.85">Pelan · 0,85×</option>
+      <option value="1" selected>Normal · 1×</option>
     </select>
+    <div class="actions">
+      <button class="line" data-action="test" data-lang="ar" aria-label="Tes audio Arab">Tes Arab</button>
+      <button class="line" data-action="test" data-lang="id" aria-label="Tes audio Indonesia">Tes Indonesia</button>
+    </div>
     <div role="status" id="audio-status"></div>
+    <details class="audio-credits">
+      <summary>Kredit audio sintetis</summary>
+      <p>MP3 disintesis dengan Meta MMS TTS:
+        <a href="https://huggingface.co/facebook/mms-tts-ara" target="_blank" rel="noopener noreferrer">Arab</a> dan
+        <a href="https://huggingface.co/facebook/mms-tts-ind" target="_blank" rel="noopener noreferrer">Indonesia</a>.
+        Lisensi model: <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>.
+        Untuk belajar nonkomersial.</p>
+    </details>
     <hr>
     <h3>Progres saya</h3>
     <p>Progres tersimpan di browser ini. Unduh salinan sebelum pindah perangkat atau menghapus data browser.</p>

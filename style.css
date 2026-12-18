@@ -177,3 +177,6 @@ select { appearance: auto; min-height: 44px; min-width: 0; width: 100%; border-r
   .phrase-long { font-size: 1.75rem }
 }
 @media (prefers-reduced-motion: reduce) { button { transition: none } }
+.audio-credits { color: var(--muted); font-size: .83rem; margin: 16px 0 0 }
+.audio-credits summary { cursor: pointer }
+.audio-credits a { color: var(--pine); text-decoration: underline }

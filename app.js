@@ -50,18 +50,35 @@ function notify(message, active = false) {
     b.classList.toggle('playing', active && b === sounding);
   }
 }
-const player = voicePlayer(window.speechSynthesis, window.SpeechSynthesisUtterance, notify);
+const speech = voicePlayer(window.speechSynthesis, window.SpeechSynthesisUtterance, notify);
+const clips = clipPlayer(window.Audio, notify);
+const useDevice = () => $('audio-source').value === 'device';
 let sounding;
-function say(button, language, value) {
-  if (playing && sounding === button) return player.stop();
+function stopAudio() {
+  speech.stop();
+  clips.stop();
+}
+function say(button, language, chapter, index) {
+  if (playing && sounding === button) return stopAudio();
+  stopAudio();
   sounding = button;
-  player.play(value, language, selected[language], Number($('rate').value));
+  const rate = Number($('rate').value);
+  if (useDevice()) {
+    const card = Arab.lesson(chapter).cards[index];
+    const text = language === 'ar' ? card[0] : card[2].split(' (')[0];
+    speech.play(text, language, selected[language], rate);
+  } else clips.play(language, chapter, index, rate);
 }
 function voiceSettings() {
   const zone = $('voices');
   zone.replaceChildren();
+  zone.hidden = !useDevice();
+  $('audio-help').textContent = useDevice()
+    ? 'Suara perangkat mungkin tidak tersedia. Suara daring dapat mengirim teks kartu ke penyedia suara.'
+    : 'MP3 diputar dari situs ini, tanpa layanan pembaca teks saat belajar.';
+  if (zone.hidden) return;
   for (const [code, title] of [['ar', 'Arab'], ['id', 'Indonesia']]) {
-    const options = player.list(code);
+    const options = speech.list(code);
     const label = document.createElement('label');
     label.htmlFor = code;
     label.textContent = 'Bahasa ' + title;
@@ -70,24 +87,17 @@ function voiceSettings() {
     for (const voice of options) {
       picker.add(new Option(voice.name + ' · ' + voice.lang + (voice.localService ? ' · lokal' : ' · daring'), voice.voiceURI));
     }
-    if (!options.length) picker.add(new Option(player.available ? 'Belum tersedia' : 'Tidak didukung', ''));
+    if (!options.length) picker.add(new Option(speech.available ? 'Belum tersedia' : 'Tidak didukung', ''));
     picker.disabled = !options.length;
     if (options.some(v => v.voiceURI === selected[code])) picker.value = selected[code];
     else selected[code] = '';
-    picker.onchange = () => { player.stop(); selected[code] = picker.value; };
-    const row = document.createElement('div');
-    row.className = 'row';
-    const test = document.createElement('button');
-    test.className = 'line';
-    test.dataset.action = 'test';
-    test.dataset.lang = code;
-    test.textContent = 'Tes';
-    test.setAttribute('aria-label', 'Tes suara ' + title);
-    row.append(picker, test);
-    zone.append(label, row);
+    picker.onchange = () => { stopAudio(); notify(''); selected[code] = picker.value; };
+    zone.append(label, picker);
   }
 }
-window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (prefs.open) voiceSettings(); });
+$('audio-source').onchange = () => { stopAudio(); notify(''); voiceSettings(); };
+$('rate').onchange = () => { stopAudio(); notify(''); };
+window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (prefs.open && useDevice()) voiceSettings(); });
 const active = () => Arab.lesson(state.active);
 const current = () => state.active + ':' + state.step;
 function sidebar() {
@@ -133,7 +143,7 @@ function study() {
     </div>
     <div class="tip"><span>${icon('sun')}</span><p>${tip}</p></div>
     <button class="solid wide" data-action="quiz">Mulai kuis ${icon('forward')}</button>
-    <small class="footnote">Suara mengikuti perangkat. Cek pilihan lokal atau daring di Pengaturan.</small>
+    <small class="footnote">Tersedia audio Arab dan Indonesia. Ubah kecepatan atau sumber audio di Pengaturan.</small>
     </section>${sidebar()}`;
 }
 function collection() {
@@ -183,7 +193,7 @@ function quizView() {
     </div></section>${sidebar()}`;
 }
 function render(scroll = false) {
-  player.stop();
+  stopAudio();
   $('notice').hidden = true;
   $('study').setAttribute('aria-current', page !== 'collection' ? 'page' : 'false');
   $('collection').setAttribute('aria-current', page === 'collection' ? 'page' : 'false');
@@ -243,8 +253,8 @@ $('file').onchange = async event => {
     if (id === request) $('data-status').textContent = 'Cadangan tidak valid atau lebih dari 64 KB. Progres tidak berubah.';
   }
 };
-prefs.onclose = () => { request++; cancel(); player.stop(); };
-window.addEventListener('pagehide', player.stop);
+prefs.onclose = () => { request++; cancel(); stopAudio(); };
+window.addEventListener('pagehide', stopAudio);
 document.addEventListener('click', event => {
   const b = event.target.closest('[data-action]');
   if (!b || b.disabled) return;
@@ -270,8 +280,8 @@ document.addEventListener('click', event => {
       b.setAttribute('aria-pressed', String(!exists));
       break;
     }
-    case 'speak': say(b, lang, l.cards[state.step][lang === 'ar' ? 0 : 2].split(' (')[0]); break;
-    case 'test': say(b, lang, lang === 'ar' ? 'صَبَاحُ الْخَيْرِ' : 'Selamat pagi'); break;
+    case 'speak': say(b, lang, l.id, state.step); break;
+    case 'test': say(b, lang, 'salam', 3); break;
     case 'quiz':
       currentQuiz = { items: Arab.quiz(l), indices: [], feedback: null, results: [] };
       page = 'quiz'; render(true); break;
@@ -285,7 +295,7 @@ document.addEventListener('click', event => {
       if (q.results.length === q.items.length) { Arab.record(state, l, q.results); save(); }
       render(true); break;
     case 'settings':
-      player.stop(); $('notice').hidden = true;
+      stopAudio(); $('notice').hidden = true;
       $('data-status').textContent = ''; $('audio-status').textContent = '';
       voiceSettings(); prefs.showModal(); break;
     case 'close': prefs.close(); break;
