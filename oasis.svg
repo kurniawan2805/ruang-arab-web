@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 230" fill="none">
+ <defs>
+  <g id="palm" fill="currentColor">
+   <path d="M-8 140Q0 78 -3 0L4 0Q5 62 11 140Z"/>
+   <path d="M0 0Q-39 -56 -82 -7Q-46 -21 0 4Q-63 -14 -57 45Q-41 14 1 6Q-22 16 -17 62Q-12 33 1 9Q35 18 52 53Q51 10 14 3Q49 -10 78 5Q48 -42 4 -4Q18 -43 45 -49Q8 -55 -2 -14Q-8 -45 -41 -55Q-16 -33 0 0Z"/>
+  </g>
+  <pattern id="windows" width="13" height="19" patternUnits="userSpaceOnUse"><rect width="5" height="11" rx="2.5" fill="#143c36"/></pattern>
+ </defs>
+ <circle cx="705" cy="108" r="52" fill="#f4ae73"/>
+ <path d="M0 150Q77 200 232 191T543 173Q683 180 830 72V230H0" fill="#32796a"/>
+ <path d="M0 64Q85 144 202 166Q422 230 597 165L755 114L830 145V230H0" fill="#29695b"/>
+ <g fill="#205c50">
+  <path d="M609 198V129H632V116H661V155H675V108H706V94H721V121H750V169H811V230Z"/>
+  <path d="M0 168V78H85V122H132V149H197V124H227V181L357 216H0Z"/>
+  <path d="M43 101V53Q43 33 63 24Q83 33 83 53V101M62 24V13" stroke="#205c50" stroke-width="2"/>
+ </g>
+ <use href="#palm" transform="translate(128 87) scale(.68)" color="#174d43"/>
+ <path d="M0 132H41V106H79V149H105V139H168V181H211V167H244V204H297V230H0Z" fill="#174d43"/>
+ <path d="M516 208H610V172H648V155H706V144H747V152H830V230H516Z" fill="#174d43"/>
+ <path d="M663 156V140Q663 124 679 115Q695 124 695 140V156Z" fill="#174d43"/>
+ <path d="M65 196V155H96V196M175 208V188H205V208M667 198V160H704V198M713 182V150H741V182" fill="url(#windows)"/>
+ <use href="#palm" transform="translate(787 80) scale(.94)" color="#113e36"/>
+ <use href="#palm" transform="translate(566 165) scale(.39)" color="#113e36"/>
+ <path d="M0 171Q119 188 238 208Q511 261 830 168V230H0Z" fill="#103f37"/>
+ <path d="M550 124q10 -6 17 2q8 -9 18 -4M594 105q7 -4 13 1q5 -6 12 -3" stroke="#d2e1b7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

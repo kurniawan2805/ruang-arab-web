@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <meta name="description" content="Latihan bahasa Arab sehari-hari dengan kartu, suara, dan kuis untuk penutur Indonesia.">
+  <title>Ruang Arab · Bahasa Arab untuk pemula</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="lessons.js" defer></script>
+  <script src="core.js" defer></script>
+  <script src="voice.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a href="#belajar" class="logo" data-action="study"><img src="mark.svg" width="38" height="38" alt="">Ruang Arab</a>
+      <nav aria-label="Utama">
+        <button data-action="study" id="study">Belajar</button>
+        <button data-action="collection" id="collection">Koleksi</button>
+      </nav>
+      <button class="round settings" data-action="settings" aria-label="Pengaturan suara dan progres" title="Pengaturan suara dan progres">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="wrap">
+    <div id="warning" role="alert" hidden></div>
+    <main id="belajar" tabindex="-1">
+      <noscript>Aktifkan JavaScript untuk membuka kartu belajar ini.</noscript>
+    </main>
+    <footer>Ruang Arab <span>Bahasa Arab baku modern · Pemula</span></footer>
+  </div>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <dialog id="prefs" aria-labelledby="pref-title">
+    <div class="row">
+      <h2 id="pref-title">Pengaturan</h2>
+      <button class="round close" aria-label="Tutup" data-action="close">×</button>
+    </div>
+    <h3>Suara perangkat</h3>
+    <p id="help">Suara lokal diutamakan. Suara daring bisa mengirim teks kartu ke layanan perangkat. Tidak ada data progres yang dikirim oleh aplikasi.</p>
+    <div id="voices"></div>
+    <label for="rate">Kecepatan bicara</label>
+    <select id="rate">
+      <option value="0.65">Sangat pelan · 0,65×</option>
+      <option value="0.85" selected>Pelan · 0,85×</option>
+      <option value="1">Normal · 1×</option>
+    </select>
+    <div role="status" id="audio-status"></div>
+    <hr>
+    <h3>Progres saya</h3>
+    <p>Progres tersimpan di browser ini. Unduh salinan sebelum pindah perangkat atau menghapus data browser.</p>
+    <div class="actions">
+      <button class="line" data-action="backup">Unduh cadangan</button>
+      <button class="line" data-action="import">Pulihkan</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="data-status" role="status"></div>
+    <button class="link danger" data-action="reset">Atur ulang progres</button>
+    <div id="confirm" hidden>
+      <p id="confirmation"></p>
+      <div class="actions"><button class="line" data-action="cancel">Batal</button><button class="solid" data-action="accept">Lanjutkan</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
