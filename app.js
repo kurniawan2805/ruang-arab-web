@@ -58,7 +58,14 @@ function stopAudio() {
   speech.stop();
   clips.stop();
 }
+// MMS strips these two forms' only distinguishing Arabic vowel mark.
+function audioUnderReview(language, chapter, index) {
+  return language === 'ar' && chapter === 'kenalan' && (index === 0 || index === 1);
+}
 function say(button, language, chapter, index) {
+  if (audioUnderReview(language, chapter, index)) {
+    return notify('Pelafalan Arab untuk kartu ini sedang diperiksa.');
+  }
   if (playing && sounding === button) return stopAudio();
   stopAudio();
   sounding = button;
@@ -123,6 +130,7 @@ function title(l) {
 function study() {
   const l = active(), i = state.step, [phrase, latin, translation, tip] = l.cards[i];
   const saved = state.saved.includes(current());
+  const arabicAudioPending = audioUnderReview('ar', l.id, i);
   if (!state.seen.includes(current())) { state.seen.push(current()); save(); }
   return `<section>${title(l)}
     <article class="flash">
@@ -132,7 +140,7 @@ function study() {
       <div class="latin">${latin}</div>
       <div class="translation">${translation}</div>
       <div class="audio">
-        <button class="listen" data-action="speak" data-lang="ar" aria-label="Dengar dalam bahasa Arab">${icon('play')} Arab</button>
+        <button class="listen" data-action="speak" data-lang="ar" aria-label="Dengar dalam bahasa Arab"${arabicAudioPending ? ' disabled aria-describedby="audio-pending"' : ''}>${icon('play')} Arab</button>
         <button class="listen" data-action="speak" data-lang="id" aria-label="Dengar dalam bahasa Indonesia">${icon('play')} Indonesia</button>
       </div>
     </article>
@@ -143,7 +151,8 @@ function study() {
     </div>
     <div class="tip"><span>${icon('sun')}</span><p>${tip}</p></div>
     <button class="solid wide" data-action="quiz">Mulai kuis ${icon('forward')}</button>
-    <small class="footnote">Tersedia audio Arab dan Indonesia. Ubah kecepatan atau sumber audio di Pengaturan.</small>
+    ${arabicAudioPending ? '<small class="footnote" id="audio-pending">Pelafalan Arab untuk kartu ini sedang diperiksa. Audio Indonesia tetap tersedia.</small>'
+      : '<small class="footnote">Tersedia audio Arab dan Indonesia. Ubah kecepatan atau sumber audio di Pengaturan.</small>'}
     </section>${sidebar()}`;
 }
 function collection() {
